@@ -1,0 +1,105 @@
+/* --- General Styles --- */
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- Accordion Container --- */
+.accordion-container {
+    width: 100%;
+    max-width: 700px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 20px 30px;
+}
+
+.accordion-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+/* --- Individual Accordion Items --- */
+.accordion-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+/* --- Accordion Header (The Button) --- */
+.accordion-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.accordion-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #34495e;
+    transition: color 0.3s ease;
+}
+
+.accordion-header:hover .accordion-title {
+    color: #3498db;
+}
+
+/* --- Icons (+ and -) --- */
+.icon-plus, .icon-minus {
+    font-size: 1.5rem;
+    color: #3498db;
+    font-weight: bold;
+}
+
+/* By default, the minus icon is hidden */
+.icon-minus {
+    display: none;
+}
+
+/* --- Accordion Content (The Answer) --- */
+.accordion-content {
+    /* The magic for the smooth animation */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.accordion-content p {
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+    padding-bottom: 20px;
+}
+
+/* --- Active State (Controlled by JavaScript) --- */
+.accordion-item.active .accordion-header .accordion-title {
+    color: #3498db;
+}
+
+.accordion-item.active .icon-plus {
+    display: none;
+}
+
+.accordion-item.active .icon-minus {
+    display: block;
+}
+
+.accordion-item.active .accordion-content {
+    /* A value larger than any possible content height */
+    max-height: 500px; 
+}
